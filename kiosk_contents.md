@@ -166,3 +166,14 @@ XD 세로형 웰컴 배경은 `images/portrait/welcome-1.webp`와 `images/portra
   ]
 }
 ```
+
+## AI 검색 UDP 설정
+
+AI 검색 버튼은 `dtaq_player.exe` 옆 `config.ini`의 `[PLAYER]` 섹션에 있는 `targetUrl`을 사용해 `MSG|AI|웹주소`를 UDP로 전송합니다. 설정을 변경한 뒤에는 플레이어를 다시 실행하세요. `htdocs/config.ini`는 이 설정에 사용하지 않습니다.
+
+```ini
+[PLAYER]
+targetUrl=https://dtaq.re.kr/ko/index.jsp
+```
+
+플레이어는 `window.DTAQ_PLAYER_SETTINGS.targetUrl`로 주소를 전달합니다. 웹 화면은 `SetUDPMsg('SEND|MSG|AI|' + targetUrl)`을 호출하며, 실제 UDP 데이터에서는 `SEND|`가 제거됩니다.

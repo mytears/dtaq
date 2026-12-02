@@ -796,23 +796,13 @@ function initEventListeners() {
         openBusiness();
     });
 
-    var preparingPopupTimer;
     $('#card-ai-search').on('click', function () {
-        var overlay = $('#preparing-overlay');
-        var popup = $('#preparing-popup');
-        if (!popup.length) {
-            overlay = $('<div id="preparing-overlay" class="preparing-overlay">').appendTo('.main_cont');
-            popup = $('<div id="preparing-popup" class="preparing-popup" role="status" aria-live="polite">').appendTo(overlay);
+        var targetUrl = window.DTAQ_PLAYER_SETTINGS?.targetUrl;
+        if (!targetUrl) {
+            console.error('config.ini의 [PLAYER] targetUrl 설정이 없습니다.');
+            return;
         }
-        clearTimeout(preparingPopupTimer);
-        $('#page-landing').prop('inert', true);
-        overlay.show();
-        popup.text('준비중입니다').show();
-        preparingPopupTimer = setTimeout(function () {
-            popup.hide().empty();
-            overlay.hide();
-            $('#page-landing').prop('inert', false);
-        }, 2000);
+        window.DTAQ_LED_BRIDGE.send('ai', targetUrl);
     });
 
     $('#page-detail .sync-search-input').on('focus click', beginDetailSearch);
