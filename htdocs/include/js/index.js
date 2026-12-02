@@ -797,12 +797,17 @@ function initEventListeners() {
     });
 
     $('#card-ai-search').on('click', function () {
-        var targetUrl = window.DTAQ_PLAYER_SETTINGS?.targetUrl;
+        showPage('page-ai');
+        var targetUrl = String(window.DTAQ_PLAYER_SETTINGS?.targetUrl ?? '').trim();
         if (!targetUrl) {
             console.error('config.ini의 [PLAYER] targetUrl 설정이 없습니다.');
             return;
         }
         window.DTAQ_LED_BRIDGE.send('ai', targetUrl);
+    });
+
+    $('#btn-ai-back').on('click', function () {
+        window.DTAQ_LED_BRIDGE.send('ai', 'BACK');
     });
 
     $('#page-detail .sync-search-input').on('focus click', beginDetailSearch);

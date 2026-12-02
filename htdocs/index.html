@@ -15,12 +15,12 @@
     <script src="include/js/lib/hangul.js"></script>
     <script src="include/js/lib/swiper-bundle.min.js"></script>
     <script src="include/js/comm.js"></script>
-    <script src="include/js/index.js?v=ai-udp"></script>
+    <script src="include/js/index.js?v=ai-screen"></script>
     <script src="include/js/business.js?v=kiosk-photo-sources"></script>
     <script src="include/js/kiosk.js?v=kiosk-photo-sources"></script>
     <link rel="stylesheet" href="include/css/kiosk.css?v=kiosk-media">
     <link rel="stylesheet" href="include/css/business.css?v=weapon-image-contain">
-    <link rel="stylesheet" href="include/css/portrait.css?v=shared-background">
+    <link rel="stylesheet" href="include/css/portrait.css?v=ai-screen">
     <script src="include/js/led-bridge.js?v=ai-udp"></script>
 </head>
 <body>
@@ -477,6 +477,34 @@
                 </div>
             </div>
         </div>
+
+        <!-- ============================================================
+             SCREEN 5: AI SEARCH PAGE (3_ai검색)
+             ============================================================ -->
+        <section id="page-ai" class="page-container" aria-label="AI 검색">
+            <header class="app-header">
+                <div class="header-brand">
+                    <img src="images/img_logo.png" alt="국방기술품질원" class="brand-logo-img">
+                </div>
+                <h2 class="header-title">AI 검색</h2>
+            </header>
+
+            <div class="ai-deco-circle" aria-hidden="true"></div>
+            <img src="images/portrait/ai-deco.png" alt="" class="ai-deco-graphic" aria-hidden="true">
+
+            <h1 class="ai-title">무엇을 찾고 계신가요?</h1>
+            <p class="ai-subtitle"><span>AI 검색</span>으로 <span>원하는 정보</span>를 찾아보세요.</p>
+
+            <button type="button" class="ai-back-btn" id="btn-ai-back">
+                <img src="images/ico_back.svg" alt="" class="ai-back-icon">
+                <span class="ai-back-label">뒤로가기</span>
+            </button>
+
+            <button type="button" class="btn-home ai-home-btn" id="btn-ai-home">
+                <img src="images/ico_home.svg" alt="" class="ai-home-icon">
+                <span class="ai-home-label">처음으로</span>
+            </button>
+        </section>
 
     </div>
 

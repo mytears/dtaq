@@ -176,4 +176,4 @@ AI 검색 버튼은 `dtaq_player.exe` 옆 `config.ini`의 `[PLAYER]` 섹션에 �
 targetUrl=https://dtaq.re.kr/ko/index.jsp
 ```
 
-플레이어는 `window.DTAQ_PLAYER_SETTINGS.targetUrl`로 주소를 전달합니다. 웹 화면은 `SetUDPMsg('SEND|MSG|AI|' + targetUrl)`을 호출하며, 실제 UDP 데이터에서는 `SEND|`가 제거됩니다.
+플레이어는 `window.DTAQ_PLAYER_SETTINGS.targetUrl`로 주소를 전달합니다. 웹 화면은 `SetUDPMsg('SEND|MSG|AI|' + targetUrl)`을 호출하며, 실제 UDP 데이터에서는 `SEND|`가 제거됩니다. AI 검색 화면에서 뒤로가기 버튼을 누르면 `SetUDPMsg('SEND|MSG|AI|BACK')`을 호출해 `MSG|AI|BACK`을 UDP로 전송하며, 처음으로 버튼을 누르면 첫 화면으로 이동합니다.
