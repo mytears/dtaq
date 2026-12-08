@@ -155,7 +155,7 @@ function initKiosk() {
     fitStage();
     window.addEventListener('resize', fitStage);
     showPage('page-standby');
-    $('#page-standby').on('click', function () {
+    $('#page-standby').onKioskPress(function () {
         refreshKioskWelcome();
         if (!$('#welcome-screen').prop('hidden')) return;
         resetKioskSearch();

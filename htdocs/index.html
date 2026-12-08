@@ -14,14 +14,14 @@
     <script src="include/js/lib/jquery.min.js"></script>
     <script src="include/js/lib/hangul.js"></script>
     <script src="include/js/lib/swiper-bundle.min.js"></script>
-    <script src="include/js/comm.js"></script>
-    <script src="include/js/index.js?v=ai-screen"></script>
-    <script src="include/js/business.js?v=kiosk-photo-sources"></script>
-    <script src="include/js/kiosk.js?v=kiosk-photo-sources"></script>
+    <script src="include/js/comm.js?v=press-events"></script>
+    <script src="include/js/index.js?v=press-events"></script>
+    <script src="include/js/business.js?v=press-events"></script>
+    <script src="include/js/kiosk.js?v=press-events"></script>
     <link rel="stylesheet" href="include/css/kiosk.css?v=kiosk-media">
     <link rel="stylesheet" href="include/css/business.css?v=weapon-image-contain">
     <link rel="stylesheet" href="include/css/portrait.css?v=ai-screen">
-    <script src="include/js/led-bridge.js?v=ai-udp"></script>
+    <script src="include/js/led-bridge.js?v=press-events"></script>
 </head>
 <body>
 
@@ -93,7 +93,7 @@
                     </span>
                 </button>
 
-                <!-- Card 3: AI Search -->
+                <!-- Card 3: AI Search
                 <button type="button" class="card-item" id="card-ai-search">
                     <span class="card-info">
                         <span class="card-title">AI 검색</span>
@@ -103,6 +103,7 @@
                         <img src="images/portrait/ai-card.webp" alt="">
                     </span>
                 </button>
+                -->
             </div>
         </div>
 
@@ -205,14 +206,16 @@
                             </button>
                         </div>
 
-                        <!-- Row 5 (English): Lang + Symbols/Space + Search -->
+                        <!-- Row 5 (English): Lang + Symbols + Search -->
                         <div class="vk-row vk-row-5 vk-row-5-en" style="display: none;">
                             <button class="vk-key wide-key btn-vk-lang">한/영</button>
                             <button class="vk-key" data-key=".">.</button>
                             <button class="vk-key" data-key="-">-</button>
-                            <button class="vk-key btn-vk-space" data-key=" ">SPACE</button>
                             <button class="vk-key" data-key="@">@</button>
                             <button class="vk-key" data-key="_">_</button>
+                            <button class="vk-key" data-key="/">/</button>
+                            <button class="vk-key" data-key="(">(</button>
+                            <button class="vk-key" data-key=")">)</button>
                             <button class="vk-key btn-vk-search" data-action="search">
                                 <img src="images/keyboard_search_icon.svg" alt="" class="vk-key-icon"> 검색
                             </button>
@@ -225,7 +228,7 @@
                     <!-- Search Input Box -->
                     <div class="search-box-wrap">
                         <input type="text" class="sync-search-input" value="" placeholder="성명, 사번, 부서명으로 검색하세요">
-                        <button class="btn-search-clear" onclick="event.stopPropagation(); clearSearchInput();">
+                        <button class="btn-search-clear">
                             <img src="images/search_bt_clear.svg" alt="지우기" class="clear-icon">
                         </button>
                         <button class="btn-search-trigger" type="button">
@@ -327,7 +330,7 @@
                     <!-- Search Box -->
                     <div class="search-box-wrap">
                         <input type="text" class="sync-search-input" value="" placeholder="성명, 사번, 부서명으로 검색하세요">
-                        <button class="btn-search-clear" onclick="event.stopPropagation(); clearSearchInput();">
+                        <button class="btn-search-clear">
                             <img src="images/search_bt_clear.svg" alt="지우기" class="clear-icon">
                         </button>
                         <button class="btn-search-trigger" type="button">
@@ -453,7 +456,7 @@
                     <!-- Search Box -->
                     <div class="search-box-wrap">
                         <input type="text" class="sync-search-input" value="" placeholder="성명, 사번, 부서명으로 검색하세요">
-                        <button class="btn-search-clear" onclick="event.stopPropagation(); clearSearchInput();">
+                        <button class="btn-search-clear">
                             <img src="images/search_bt_clear.svg" alt="지우기" class="clear-icon">
                         </button>
                         <button class="btn-search-trigger" type="button">

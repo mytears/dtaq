@@ -308,7 +308,7 @@ function updateKeyboardLayout() {
             }
         });
 
-        // Toggle Row 5 between Korean double consonants and English symbols/space
+        // Toggle Row 5 between Korean double consonants and English symbols
         if (g_isEnglish) {
             $modal.find('.vk-row-5-ko').hide();
             $modal.find('.vk-row-5-en').show().css('display', 'flex');
@@ -331,12 +331,12 @@ function initVirtualKeyboard() {
     ['page-list', 'page-detail'].forEach(function (pageId) {
         $('#page-search').find('.virtual-keyboard-modal, .search-guide-box').clone().appendTo('#' + pageId);
     });
-    // Virtual key click handler
-    $(document).on('click', '.vk-key', function (e) {
+    // Virtual key press handler
+    $(document).onKioskPress('.vk-key', function (e) {
         e.preventDefault();
         e.stopPropagation();
 
-        var $this = $(this);
+        var $this = $(this).addClass('active');
         var key = $this.attr('data-key');
         var action = $this.attr('data-action');
 
@@ -367,11 +367,11 @@ function initVirtualKeyboard() {
         }
     });
 
-    // Touch & Mouse active feedback for kiosk displays
-    $(document).on('mousedown touchstart', '.vk-key', function () {
-        $(this).addClass('active');
+    // Clear feedback even when a press changes the screen or keyboard layout.
+    $(document).on('pointerup pointercancel mouseup touchend touchcancel', function () {
+        $('.vk-key.active').removeClass('active');
     });
-    $(document).on('mouseup touchend mouseleave', '.vk-key', function () {
+    $(document).on('mouseleave', '.vk-key', function () {
         $(this).removeClass('active');
     });
 
@@ -619,7 +619,7 @@ function executeSearch() {
 // ============================================================
 function initCustomDropdown() {
     // Toggle dropdown open/close
-    $(document).on('click', '.dept-dropdown-header', function(e) {
+    $(document).onKioskPress('.dept-dropdown-header', function(e) {
         e.stopPropagation();
         var $container = $(this).closest('.dept-dropdown-container');
         var isOpen = $container.hasClass('open');
@@ -633,7 +633,7 @@ function initCustomDropdown() {
     });
 
     // Select item from dropdown
-    $(document).on('click', '.dept-dropdown-item', function(e) {
+    $(document).onKioskPress('.dept-dropdown-item', function(e) {
         e.stopPropagation();
         var deptCode = $(this).attr('data-dept');
         var deptText = $(this).text();
@@ -646,7 +646,7 @@ function initCustomDropdown() {
     });
 
     // Click outside to close dropdown
-    $(document).on('click', function(e) {
+    $(document).onKioskPress(function(e) {
         if (!$(e.target).closest('.dept-dropdown-container').length) {
             $('.dept-dropdown-container').removeClass('open');
             $('.dept-dropdown-btn img').attr('src', 'images/ico_chevron_down.svg');
@@ -754,13 +754,13 @@ function revealDepartment(node) {
 // ============================================================
 function initOrgTree() {
     // Root node click
-    $(document).on('click', '.tree-root-item', function(e) {
+    $(document).onKioskPress('.tree-root-item', function(e) {
         e.stopPropagation();
         syncDeptFilter('ALL', '국방기술품질원');
     });
 
     // Selecting the department opens its folder. The arrow can also collapse it.
-    $(document).on('click', '.tree-folder-header', function(e) {
+    $(document).onKioskPress('.tree-folder-header', function(e) {
         e.stopPropagation();
         var collapse = $(e.target).is('.tree-toggle-arrow') && $(this).parent().hasClass('expanded');
         var deptCode = $(this).attr('data-dept');
@@ -769,7 +769,7 @@ function initOrgTree() {
     });
 
     // Leaf item click
-    $(document).on('click', '.tree-leaf-item', function(e) {
+    $(document).onKioskPress('.tree-leaf-item', function(e) {
         e.stopPropagation();
         var deptCode = $(this).attr('data-dept');
         var deptText = g_deptNamesByCode[deptCode];
@@ -781,22 +781,27 @@ function initOrgTree() {
 // Event Listeners Initialization
 // ============================================================
 function initEventListeners() {
+    $(document).onKioskPress('.btn-search-clear', function (event) {
+        event.stopPropagation();
+        clearSearchInput();
+    });
+
     // Navigation Buttons
-    $(document).on('click', '.btn-home, .header-brand', function () {
+    $(document).onKioskPress('.btn-home, .header-brand', function () {
         showPage('page-landing');
     });
 
     // Landing Page Card Clicks
-    $('#card-emp-search').on('click', function () {
+    $('#card-emp-search').onKioskPress(function () {
         setSearchMode('employee');
         showPage('page-search');
     });
 
-    $('#card-proj-search').on('click', function () {
+    $('#card-proj-search').onKioskPress(function () {
         openBusiness();
     });
 
-    $('#card-ai-search').on('click', function () {
+    $('#card-ai-search').onKioskPress(function () {
         showPage('page-ai');
         var targetUrl = String(window.DTAQ_PLAYER_SETTINGS?.targetUrl ?? '').trim();
         if (!targetUrl) {
@@ -806,41 +811,41 @@ function initEventListeners() {
         window.DTAQ_LED_BRIDGE.send('ai', targetUrl);
     });
 
-    $('#btn-ai-back').on('click', function () {
+    $('#btn-ai-back').onKioskPress(function () {
         window.DTAQ_LED_BRIDGE.send('ai', 'BACK');
     });
 
-    $('#page-detail .sync-search-input').on('focus click', beginDetailSearch);
-    $('.btn-search-trigger').on('click', function () {
+    $('#page-detail .sync-search-input').on('focus', beginDetailSearch).onKioskPress(beginDetailSearch);
+    $('.btn-search-trigger').onKioskPress(function () {
         if (g_currentScreen === 'page-detail') beginDetailSearch();
         executeSearch();
     });
 
     // Swiper Prev/Next Buttons
-    $('#emp-swiper-wrapper').on('click', '.emp-row-card', function () {
+    $('#emp-swiper-wrapper').onKioskPress('.emp-row-card', function () {
         if (g_searchMode === 'employee') selectEmployee(this.getAttribute('data-employee-id'));
     });
 
-    $('#btn-prev-page').on('click', function () {
+    $('#btn-prev-page').onKioskPress(function () {
         if (g_swiper) g_swiper.slidePrev();
     });
 
-    $('#btn-next-page').on('click', function () {
+    $('#btn-next-page').onKioskPress(function () {
         if (g_swiper) g_swiper.slideNext();
     });
 
     // Detail Action Buttons
-    $('#btn-back-to-list').on('click', function () {
+    $('#btn-back-to-list').onKioskPress(function () {
         showPage('page-list');
     });
 
     // LED Screen Button
-    $('#btn-led-enlarge').on('click', function () {
+    $('#btn-led-enlarge').onKioskPress(function () {
         showLedScreen(g_selectedEmpId);
     });
 
     // LED Close Button
-    $('#btn-close-led').on('click', function () {
+    $('#btn-close-led').onKioskPress(function () {
         closeLedScreen();
     });
 

@@ -40,8 +40,7 @@
     if (window.g_currentScreen === 'page-standby') send(content ? 'welcome' : 'rolling');
   });
   // Business UI is created on DOM ready. A delegated listener works for both existing and new buttons.
-  document.addEventListener('click', event => {
-    if (!event.target.closest('#weapon-enlarge')) return;
+  $(document).onKioskPress('#weapon-enlarge', function () {
     const id = window.businessState?.selected;
     if (id && window.businessState.items.some(item => item.id === id)) send('weapon', id);
   });

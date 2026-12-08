@@ -832,19 +832,6 @@ body {
     padding: 0;
 }
 
-.vk-key.btn-vk-space {
-    width: 210px;
-    min-width: 210px;
-    max-width: 210px;
-    height: 70px;
-    background: #656567;
-    font-size: 18px;
-    font-weight: 700;
-    border-radius: 8px;
-    letter-spacing: 2px;
-    padding: 0;
-}
-
 .vk-key.btn-vk-delete {
     width: 113px;
     min-width: 113px;

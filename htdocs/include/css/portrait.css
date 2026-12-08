@@ -433,7 +433,6 @@ body {
 
 .virtual-keyboard-modal .vk-key.wide-key,
 #business-keyboard .vk-key.wide-key { width: 250px; font: 600 45px/1 scdream, sans-serif; }
-.virtual-keyboard-modal .vk-key.btn-vk-space { width: 432px; font-size: 38px; }
 .virtual-keyboard-modal .vk-key.btn-vk-delete,
 #business-keyboard .vk-key.btn-vk-delete { width: 203px; gap: 9px; font: 600 32px/1 scdream, sans-serif; }
 .virtual-keyboard-modal .vk-key.btn-vk-search,

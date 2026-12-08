@@ -125,16 +125,16 @@ $(function() {
         </div>
     `);
     $('#page-search .virtual-keyboard-modal').clone().attr('id','business-keyboard').appendTo(page);
-    $('#weapon-search').on('click', searchWeapons);
-    $('#weapon-list').on('click', '.weapon-row', function () {
+    $('#weapon-search').onKioskPress(searchWeapons);
+    $('#weapon-list').onKioskPress('.weapon-row', function () {
         renderWeaponDetail($(this).data('weapon'));
     });
-    $('#weapon-back-to-list').on('click', function () {
+    $('#weapon-back-to-list').onKioskPress(function () {
         closeWeaponDetail();
         syncSearchQuery(businessState.query);
         g_jamoList = Hangul.disassemble(businessState.query);
     });
-    $('#weapon-prev, #weapon-next').on('click', function () {
+    $('#weapon-prev, #weapon-next').onKioskPress(function () {
         if (!businessState.filtered) return;
         businessState.page += this.id === 'weapon-next' ? 1 : -1;
         renderWeaponList();

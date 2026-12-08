@@ -1,3 +1,31 @@
+// Run controls on press for mouse, touch and pen, without compatibility-mouse duplicates.
+(function ($) {
+    var pressEvents = window.PointerEvent ? 'pointerdown' : 'mousedown touchstart';
+    var lastTouch = -Infinity;
+    if (!window.PointerEvent) {
+        ['touchstart', 'touchend', 'touchcancel'].forEach(function (type) {
+            document.addEventListener(type, function () { lastTouch = Date.now(); }, { capture: true, passive: true });
+        });
+    }
+
+    $.fn.onKioskPress = function (selector, handler) {
+        if (typeof selector === 'function') {
+            handler = selector;
+            selector = undefined;
+        }
+        return this.on(pressEvents, selector, function (event) {
+            var original = event.originalEvent || event;
+            if ($(this).is(':disabled')) return;
+            if (original.isPrimary === false || (original.touches && original.touches.length !== 1)) return;
+            if (event.type !== 'touchstart' && original.button != null && original.button !== 0) return;
+            if (event.type === 'mousedown' &&
+                (original.sourceCapabilities?.firesTouchEvents ||
+                 (!original.sourceCapabilities && Date.now() - lastTouch < 800))) return;
+            return handler.call(this, event);
+        });
+    };
+})(jQuery);
+
 // 널체크 
 function getChkNull(p_src, p_default) {
     if (p_src == null || p_src == undefined) {
